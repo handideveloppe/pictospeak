@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PictoSpeak - Application de Communication Alternative et Améliorée (CAA)</title>
-    <meta name="description" content="PictoSpeak est une application web de CAA et PODD conçue pour faciliter la communication des enfants et adultes avec troubles de la parole.">
+    <title>SpeakPicto CAA - Application de Communication Alternative et Améliorée (CAA &amp; PODD)</title>
+    <meta name="description" content="SpeakPicto CAA (SpeakPicto, picto caa) est une application de communication alternative et améliorée (CAA et PODD) avec pictogrammes, suivi de tête webcam et bouton urgence appel infirmier pour enfants, adolescents et adultes avec troubles de la parole ou aphasie.">
     <meta name="google-site-verification" content="OQPsTa9M9WqXKVfDt9FJLGHj6kdzu5cBMl5_lSwItKs" />
     <link rel="manifest" href="/manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="PictoSpeak">
+    <meta name="apple-mobile-web-app-title" content="SpeakPicto CAA">
 
     <!-- Bibliothèques ultra-légères MediaPipe Face Mesh pour le suivi de la tête -->
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
@@ -277,6 +277,67 @@
         .notice-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
         .notice-table th, .notice-table td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
         .notice-table th { background: #f8f9fa; color: var(--dark); }
+    
+        /* --- ÉPURATION & MENU AVANCÉ + COULEURS FIXES PAR CATÉGORIE --- */
+        .header, .footer { background: var(--dark); gap: 6px; padding: 8px 10px; }
+        .btn-h, .btn-f {
+            background: #ffffff;
+            color: var(--dark);
+            border: 1.5px solid #cbd5e1;
+            font-size: 10px;
+            padding: 10px 6px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        /* Actions essentielles toujours visibles avec teinte fixe unique */
+        #mod-RETOUR { background: #2980b9 !important; color: #fff !important; border-color: #2980b9 !important; }
+        #mod-REGLAGES-BTN { background: #64748b !important; color: #fff !important; border-color: #64748b !important; }
+        #mod-ALERTE-FOOTER { background: #dc2626 !important; color: #fff !important; border-color: #dc2626 !important; }
+        #mod-FAVORIS { background: #f59e0b !important; color: #1e293b !important; border-color: #f59e0b !important; }
+        #mod-PHRASES { background: #8b5cf6 !important; color: #fff !important; border-color: #8b5cf6 !important; }
+
+        /* Boutons avancés repliés par défaut derrière le menu AVANCÉ */
+        body:not(.show-advanced-ui) .btn-advanced-item {
+            display: none !important;
+        }
+        .btn-avance-toggle {
+            background: #334155 !important;
+            color: #ffffff !important;
+            border: 1.5px solid #94a3b8 !important;
+            font-weight: 800;
+        }
+        body.show-advanced-ui .btn-avance-toggle {
+            background: #0f766e !important;
+            border-color: #0f766e !important;
+        }
+
+        /* Teinte fixe unique par chapitre / catégorie (1 couleur = 1 catégorie) */
+        .cat-identite { background-color: #d97706 !important; border: 2px solid #b45309 !important; }
+        .cat-famille  { background-color: #0d9488 !important; border: 2px solid #0f766e !important; }
+        .cat-besoins  { background-color: #ea580c !important; border: 2px solid #c2410c !important; }
+        .cat-emotions { background-color: #2563eb !important; border: 2px solid #1d4ed8 !important; }
+        .cat-actions  { background-color: #16a34a !important; border: 2px solid #15803d !important; }
+        .cat-lieux    { background-color: #7c3aed !important; border: 2px solid #6d28d9 !important; }
+
+        /* Uniformisation des pictogrammes selon la catégorie de leur chapitre */
+        #ch-1 .picto { border-color: #d97706 !important; }
+        #ch-1 .picto b { background: #fef3c7 !important; color: #92400e !important; }
+
+        #ch-2 .picto { border-color: #0d9488 !important; }
+        #ch-2 .picto b { background: #ccfbf1 !important; color: #115e59 !important; }
+
+        #ch-3 .picto { border-color: #ea580c !important; }
+        #ch-3 .picto b { background: #ffedd5 !important; color: #9a3412 !important; }
+
+        #ch-4 .picto { border-color: #2563eb !important; }
+        #ch-4 .picto b { background: #dbeafe !important; color: #1e40af !important; }
+
+        #ch-5 .picto { border-color: #16a34a !important; }
+        #ch-5 .picto b { background: #dcfce7 !important; color: #166534 !important; }
+
+        #ch-6 .picto { border-color: #7c3aed !important; }
+        #ch-6 .picto b { background: #ede9fe !important; color: #5b21b6 !important; }
+
     </style>
 </head>
 <body onload="init()" onclick="unlockAudio()" ontouchstart="unlockAudio()">
@@ -294,7 +355,7 @@
                     <path d="M 69 31 C 75 38 75 54 69 61" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
                 </svg>
             </div>
-            <h2 style="margin:0 0 10px 0;">ACTIVER PICTOSPEAK</h2>
+            <h2 style="margin:0 0 10px 0;">ACTIVER SPEAKPICTO CAA</h2>
             <p style="font-size:14px; color:#555; margin:0 0 10px 0;">Saisissez votre clé de licence ou lancez votre essai gratuit.</p>
 
             <button onclick="genererEssaiGratuit()" style="width:100%; padding:14px; background:var(--violet); color:white; border:none; border-radius:10px; font-size:15px; font-weight:bold; cursor:pointer; margin-bottom:10px; box-shadow: 0 4px 10px rgba(155, 89, 182, 0.3);">🎁 OBTENIR UN ESSAI GRATUIT (7 JOURS)</button>
@@ -324,23 +385,23 @@
     <div id="notice-modal">
         <div class="notice-content-box">
             <div class="notice-header">
-                <h3 style="margin:0;">📖 MANUEL OFFICIEL & À PROPOS — PICTOSPEAK</h3>
+                <h3 style="margin:0;">📖 MANUEL OFFICIEL &amp; À PROPOS — SPEAKPICTO CAA</h3>
                 <button onclick="fermerNotice()" style="background:var(--rouge); color:white; border:none; border-radius:50%; width:30px; height:30px; font-weight:bold; cursor:pointer;">×</button>
             </div>
             <div class="notice-body" id="notice-text-content">
                 <div style="text-align:center; border-bottom:3px solid #2C3E50; padding-bottom:15px; margin-bottom:25px;">
-                    <h1 style="color:#2C3E50; margin:0; font-size:26px;">PICTOSPEAK : GUIDE CLINIQUE & NOTICE TECHNIQUE</h1>
-                    <p style="color:#7f8c8d; font-size:13px; margin:5px 0 0 0;">Solution Universelle de Communication Alternative et Améliorée (CAA / PODD) pour enfants, adolescents, adultes aphasiques et personnes en situation de handicap.</p>
+                    <h1 style="color:#2C3E50; margin:0; font-size:26px;">SPEAKPICTO CAA : GUIDE CLINIQUE &amp; NOTICE TECHNIQUE</h1>
+                    <p style="color:#7f8c8d; font-size:13px; margin:5px 0 0 0;">Application SpeakPicto CAA (picto caa) de Communication Alternative et Améliorée (CAA / PODD) pour enfants, adolescents, adultes aphasiques et personnes en situation de handicap.</p>
                 </div>
 
                 <h2>1. À propos & Conception (Transparence)</h2>
-                <p><b>PictoSpeak</b> est un projet profondément humain et engagé :</p>
+                <p><b>SpeakPicto CAA</b> est un projet profondément humain et engagé :</p>
                 <ul>
                     <li><b>Pensé par et pour le handicap :</b> L'intégralité de la vision, de l'ergonomie et des choix fonctionnels de l'application a été mûrement réfléchie par une personne en situation de handicap, confrontée aux réalités et aux besoins de la communication au quotidien.</li>
-                    <li><b>Co-construction technologique :</b> Pour donner vie à cette vision avec un code ultra-robuste, stable et moderne, PictoSpeak a été développé en étroite collaboration avec l'intelligence artificielle (**Gemini**). Cette transparence totale garantit un outil honnête, sans pub, conçu pour le service des familles, des aidants et des professionnels de santé.</li>
+                    <li><b>Co-construction technologique :</b> Pour donner vie à cette vision avec un code ultra-robuste, stable et moderne, SpeakPicto CAA a été développé en étroite collaboration avec l'intelligence artificielle (<b>Gemini</b>). Cette transparence totale garantit un outil honnête, sans pub, conçu pour le service des familles, des aidants et des professionnels de santé.</li>
                 </ul>
 
-                <h2>2. Étude de marché & Positionnement de PictoSpeak</h2>
+                <h2>2. Étude de marché & Positionnement de SpeakPicto CAA</h2>
                 <p>Une analyse comparative exhaustive a été menée sur le marché des applications de CAA (disponibles sur iOS, Android et le Web) afin d'identifier les besoins non couverts par les offres existantes :</p>
                 
                 <table class="notice-table">
@@ -349,7 +410,7 @@
                             <th>Catégorie d'Application</th>
                             <th>Exemples du Marché</th>
                             <th>Avantages & Limites constatés</th>
-                            <th>Apport spécifique de PictoSpeak</th>
+                            <th>Apport spécifique de SpeakPicto CAA</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -363,7 +424,7 @@
                             <td><b>Applications Médicales / Spécifiques</b></td>
                             <td><i>Medipicto, Souffleur CAA, Communpicto, Pictoplaning, Aphasix</i></td>
                             <td>Très ciblées (urgences médicales ou planification), mais cloisonnées à un seul usage et nécessitant parfois des abonnements.</td>
-                            <td>Outil global tout-en-un (vocabulaire quotidien PODD + fonction urgence infirmier + calendrier visuel).</td>
+                            <td>Outil SpeakPicto CAA tout-en-un (vocabulaire quotidien PODD + fonction urgence infirmier + calendrier visuel).</td>
                         </tr>
                         <tr>
                             <td><b>Logiciels Spécialisés Haut de Gamme</b></td>
@@ -502,7 +563,7 @@
                 <path d="M 69 31 C 75 38 75 54 69 61" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
             </svg>
         </div>
-        <h1>PictoSpeak</h1>
+        <h1>SpeakPicto CAA</h1>
     </div>
     <div class="barre-phrase">
         <div id="zone-mots"></div>
@@ -521,14 +582,15 @@
         </div>
     </div>
 
-    <!-- Bandeau HAUT dynamique -->
+    <!-- Bandeau HAUT dynamique (épuré avec menu Avancé) -->
     <div class="header">
-        <button id="mod-RETOUR" class="btn-h" style="background:var(--retour); color:white;" onclick="back()">⬅️ RETOUR</button>
-        <button id="mod-CALENDRIER-BTN" class="btn-h" style="background:var(--orange); color:white;" onclick="go('p-calendrier')">📅 CALENDRIER</button>
-        <button id="mod-GOOGLE" class="btn-h" onclick="window.open('https://google.com/imghp')">🔍 GOOGLE</button>
-        <button id="mod-CONTACT-BTN" class="btn-h" style="background:var(--violet); color:white;" onclick="go('p-contact')">✉ CONTACT</button>
-        <button id="mod-REGLAGES-BTN" class="btn-h" style="background:#7f8c8d; color:white;" onclick="go('p-opts')">⚙ RÉGLAGES</button>
-        <button id="mod-EXPORT" class="btn-h" style="background:var(--vert); color:white;" onclick="ouvrirMenuExport()">💾 EXPORT</button>
+        <button id="mod-RETOUR" class="btn-h" onclick="back()">⬅️ RETOUR</button>
+        <button id="mod-CALENDRIER-BTN" class="btn-h btn-advanced-item" onclick="go('p-calendrier')">📅 CALENDRIER</button>
+        <button id="mod-GOOGLE" class="btn-h btn-advanced-item" onclick="window.open('https://google.com/imghp')">🔍 GOOGLE</button>
+        <button id="mod-CONTACT-BTN" class="btn-h btn-advanced-item" onclick="go('p-contact')">✉ CONTACT</button>
+        <button id="mod-REGLAGES-BTN" class="btn-h" onclick="go('p-opts')">⚙ RÉGLAGES</button>
+        <button id="mod-EXPORT" class="btn-h btn-advanced-item" onclick="ouvrirMenuExport()">💾 EXPORT</button>
+        <button id="btn-avance-haut" class="btn-h btn-avance-toggle" onclick="toggleAdvancedUI()">➕ AVANCÉ</button>
     </div>
     
     <div id="main-content" class="pages">
@@ -557,6 +619,16 @@
                     <div class="cal-day-head">LUN</div><div class="cal-day-head">MAR</div><div class="cal-day-head">MER</div><div class="cal-day-head">JEU</div><div class="cal-day-head">VEN</div><div class="cal-day-head">SAM</div><div class="cal-day-head">DIM</div>
                 </div>
             </div>
+        </div>
+
+                <div id="p-favoris" class="page">
+            <div class="podd-page-header">
+                <span style="font-weight:bold; font-size:14px; color:var(--dark);">📌 DOMAINE : FAVORIS</span>
+                <span class="podd-tab-badge">ACCÈS RAPIDE</span>
+            </div>
+            <input type="text" class="edit-input-field" value="FAVORIS" oninput="modifierDomaineDirect(this)">
+            <p style="font-size:13px; color:#555; margin-top:0;">Retrouvez ici vos pictogrammes favoris (ajoutez-les depuis n'importe quel chapitre en mode <b>✏️ EDIT</b> via le bouton ⭐).</p>
+            <div class="grille-p" id="grille-favoris"></div>
         </div>
 
         <div id="p-phrases" class="page">
@@ -614,7 +686,7 @@
                 <div class="slider-row">
                     <label for="podd-mode-select">Palette globale et persistance visuelle :</label>
                     <select id="podd-mode-select" onchange="changerPalettePodd(this.value)">
-                        <option value="standard">Palette Standard PictoSpeak</option>
+                        <option value="standard">Palette Standard SpeakPicto CAA</option>
                         <option value="podd">Norme CAA / PODD Persistante (Officielle)</option>
                     </select>
                 </div>
@@ -743,6 +815,8 @@
 
             <h2>💾 SAUVEGARDE ET RESTAURATION GLOBALE</h2>
             <div class="reglage-item">
+                <button class="btn-f" style="background:var(--bleu); width:100%; padding:15px; font-size:12px; margin-bottom: 10px;" onclick="exporterConfigBoutons()">📤 EXPORTER ÉTAT DES BOUTONS (POUR AUTRE APPAREIL)</button>
+                <button class="btn-f" style="background:var(--vert); width:100%; padding:15px; font-size:12px; margin-bottom: 10px;" onclick="importerConfigBoutons()">📥 IMPORTER ÉTAT DES BOUTONS</button>
                 <button class="btn-f" style="background:var(--violet); width:100%; padding:15px; font-size:12px; margin-bottom: 10px;" onclick="document.getElementById('import-global-file').click();">📥 IMPORTER LA SAUVEGARDE GLOBALE (HTML)</button>
                 <button class="btn-f" style="background:var(--orange); width:100%; padding:15px; font-size:12px;" onclick="effacerCacheSansPerteDonnees()">🧹 EFFACER LE CACHE (SANS RIEN PERDRE)</button>
             </div>
@@ -759,6 +833,7 @@
 
                 <h3>Menu &amp; Bas</h3>
                 <div class="toggle-row"><span>Appel Infirmier (Bas de page)</span><label class="switch"><input type="checkbox" id="chk-ALERTE-FOOTER" checked onchange="setMod('ALERTE-FOOTER', this.checked)"><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Favoris</span><label class="switch"><input type="checkbox" id="chk-FAVORIS" checked onchange="setMod('FAVORIS', this.checked)"><span class="slider"></span></label></div>
                 <div class="toggle-row"><span>Phrases</span><label class="switch"><input type="checkbox" id="chk-PHRASES" checked onchange="setMod('PHRASES', this.checked)"><span class="slider"></span></label></div>
                 <div class="toggle-row"><span>Clavier</span><label class="switch"><input type="checkbox" id="chk-CLAVIER" checked onchange="setMod('CLAVIER', this.checked)"><span class="slider"></span></label></div>
                 <div class="toggle-row"><span>Bouton Ajouter</span><label class="switch"><input type="checkbox" id="chk-AJOUTER" checked onchange="setMod('AJOUTER', this.checked)"><span class="slider"></span></label></div>
@@ -768,13 +843,15 @@
         </div>
     </div>
     
-    <!-- Bandeau BAS dynamique -->
+    <!-- Bandeau BAS dynamique (épuré avec menu Avancé) -->
     <div class="footer">
-        <button id="mod-ALERTE-FOOTER" class="btn-f" style="background:var(--rouge);" onclick="alerte()">🚨 URGENCE</button>
-        <button id="mod-PHRASES" class="btn-f" style="background:var(--violet);" onclick="go('p-phrases')">💬 PHRASES</button>
-        <button id="mod-CLAVIER" class="btn-f" style="background:var(--dark);" onclick="toggleClavier()">⌨️ CLAVIER</button>
-        <button id="mod-AJOUTER" class="btn-f" style="background:var(--bleu);" onclick="ouvrirMenuAjouter()">➕ AJOUTER</button>
-        <button id="mod-EDIT" class="btn-f" style="background:var(--jaune); color:black;" onclick="modeEdit()">✏️ EDIT</button>
+        <button id="mod-ALERTE-FOOTER" class="btn-f" onclick="alerte()">🚨 URGENCE</button>
+        <button id="mod-FAVORIS" class="btn-f" onclick="go('p-favoris')">⭐ FAVORIS</button>
+        <button id="mod-PHRASES" class="btn-f" onclick="go('p-phrases')">💬 PHRASES</button>
+        <button id="mod-CLAVIER" class="btn-f btn-advanced-item" onclick="toggleClavier()">⌨️ CLAVIER</button>
+        <button id="mod-AJOUTER" class="btn-f btn-advanced-item" onclick="ouvrirMenuAjouter()">➕ AJOUTER</button>
+        <button id="mod-EDIT" class="btn-f btn-advanced-item" onclick="modeEdit()">✏️ EDIT</button>
+        <button id="btn-avance-bas" class="btn-f btn-avance-toggle" onclick="toggleAdvancedUI()">⚙️ AVANCÉ</button>
     </div>
 
     <input type="file" id="img-camera" style="display:none" accept="image/*" capture="environment" onchange="imgCharge(this)">
@@ -795,9 +872,10 @@
         const facteurLissage = 0.3;
 
         const nms = ["IDENTITE DU L'UTILISATEUR", "FAMILLE & PERSONELS", "BESOINS IMMEDIATS", "EMOTIONS & ETAT", "ACTIONS & DEMANDE", "LIEUX & SORTIES"];
-        const clsStandard = ["#9b59b6", "#FF9800", "#2196F3", "#4CAF50", "#e67e22", "#34495e"];
-        const clsPodd = ["#f1c40f", "#27ae60", "#d35400", "#2980b9", "#e84393", "#7f8c8d"];
-        const poddCategories = ["jaune", "vert", "orange", "bleu", "rose", "gris"];
+        const clsStandard = ["#d97706", "#0d9488", "#ea580c", "#2563eb", "#16a34a", "#7c3aed"];
+        const clsPodd = ["#d97706", "#0d9488", "#ea580c", "#2563eb", "#16a34a", "#7c3aed"];
+        const catClasses = ["cat-identite", "cat-famille", "cat-besoins", "cat-emotions", "cat-actions", "cat-lieux"];
+        const poddCategories = ["jaune", "rose", "orange", "bleu", "vert", "gris"];
 
         const repereMois = [
             { mois: "Janvier", symbol: "❄️", desc: "Hiver — Bonne année !", vocal: "C'est le mois de la nouvelle année et de la neige." },
@@ -822,7 +900,14 @@
 
             const saved = localStorage.getItem('pictospeak_data');
             if (saved) document.getElementById('main-content').innerHTML = saved; 
-            else generateStructure(); 
+            else generateStructure();
+
+            // Toujours ouvrir directement sur la page des chapitres au démarrage
+            hist = ['sommaire'];
+            go('sommaire');
+            assurerBlocProfilDansChapitreUtilisateur();
+            chargerProfilUtilisateur();
+            appliquerEtatBoutonsSauvegarde(); 
             
             initClavier();
             syncSwitches();
@@ -867,10 +952,28 @@
             let chkSyntax = document.getElementById('chk-show-syntax');
             if(chkSyntax) chkSyntax.checked = showSyntax;
 
+            let showAdv = localStorage.getItem('pictospeak_show_advanced') === 'true';
+            appliquerEtatMenuAvance(showAdv);
+
             attacherEvenementsZoom();
             refreshEdit();
             genererCalendrierVisuel();
+            rendreGrilleFavoris();
             initDwellListeners();
+        }
+
+        function toggleAdvancedUI() {
+            let nextState = !document.body.classList.contains('show-advanced-ui');
+            localStorage.setItem('pictospeak_show_advanced', nextState);
+            appliquerEtatMenuAvance(nextState);
+        }
+
+        function appliquerEtatMenuAvance(isOpen) {
+            document.body.classList.toggle('show-advanced-ui', !!isOpen);
+            let bHaut = document.getElementById('btn-avance-haut');
+            let bBas = document.getElementById('btn-avance-bas');
+            if (bHaut) bHaut.innerText = isOpen ? '➖ RÉDUIRE' : '➕ AVANCÉ';
+            if (bBas) bBas.innerText = isOpen ? '➖ RÉDUIRE' : '⚙️ AVANCÉ';
         }
 
         function toggleDwellMode(val) {
@@ -1103,7 +1206,7 @@
         function imprimerNotice() {
             let contenu = document.getElementById('notice-text-content').innerHTML;
             let fenetre = window.open('', '', 'height=700,width=900');
-            fenetre.document.write('<html><head><title>Manuel Officiel PictoSpeak</title></head><body style="font-family:sans-serif; padding:30px; color:#333;">' + contenu + '</body></html>');
+            fenetre.document.write('<html><head><title>Manuel Officiel SpeakPicto CAA</title></head><body style="font-family:sans-serif; padding:30px; color:#333;">' + contenu + '</body></html>');
             fenetre.document.close();
             fenetre.focus();
             fenetre.print();
@@ -1113,7 +1216,7 @@
             let element = document.getElementById('notice-text-content');
             let opt = {
                 margin:       10,
-                filename:     'MANUEL_OFFICIEL_PICTOSPEAK.pdf',
+                filename:     'MANUEL_OFFICIEL_SPEAKPICTO_CAA.pdf',
                 image:        { type: 'jpeg', quality: 0.98 },
                 html2canvas:  { scale: 2 },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
@@ -1161,6 +1264,8 @@
             let palette = (val === 'podd') ? clsPodd : clsStandard;
             let boutonsChapitres = document.querySelectorAll('#grille-sommaire .btn-ch');
             boutonsChapitres.forEach((btn, index) => {
+                catClasses.forEach(c => btn.classList.remove(c));
+                btn.classList.add(catClasses[index % catClasses.length]);
                 if(palette[index % palette.length]) btn.style.backgroundColor = palette[index % palette.length];
             });
 
@@ -1406,7 +1511,7 @@
             let sujet = sujetInput ? sujetInput.value.trim() : "";
             let message = messageInput ? messageInput.value.trim() : "";
             if(!sujet && !message) { alert("Veuillez remplir au moins l'objet ou le message."); return; }
-            window.location.href = `mailto:handideveloppe@proton.me?subject=${encodeURIComponent(sujet || "Support PictoSpeak")}&body=${encodeURIComponent(message)}`;
+            window.location.href = `mailto:handideveloppe@proton.me?subject=${encodeURIComponent(sujet || "Support SpeakPicto CAA")}&body=${encodeURIComponent(message)}`;
         }
 
         function jouerBipSecours() {
@@ -1516,16 +1621,53 @@
             refreshEdit();
             let savedPodd = localStorage.getItem('pictospeak_podd_mode') || 'standard';
             appliquerModePoddPersistant(savedPodd);
+            rendreGrilleFavoris();
             initDwellListeners();
         }
 
         function syncSwitches() {
-            const mods = ['RETOUR', 'CALENDRIER-BTN', 'GOOGLE', 'CONTACT-BTN', 'REGLAGES-BTN', 'ALERTE-FOOTER', 'PHRASES', 'CLAVIER', 'AJOUTER', 'EDIT', 'EXPORT'];
+            const mods = ['RETOUR', 'CALENDRIER-BTN', 'GOOGLE', 'CONTACT-BTN', 'REGLAGES-BTN', 'ALERTE-FOOTER', 'FAVORIS', 'PHRASES', 'CLAVIER', 'AJOUTER', 'EDIT', 'EXPORT'];
             mods.forEach(id => {
                 let el = document.getElementById('mod-' + id) || document.getElementById(id);
                 let chk = document.getElementById('chk-' + id);
                 if(el && chk) chk.checked = !el.classList.contains('hide-mod');
             });
+        }
+
+
+        function assurerBlocProfilDansChapitreUtilisateur() {
+            let ch1 = document.getElementById('ch-1');
+            if (!ch1) return;
+            if (!document.getElementById('ch1-profil-utilisateur')) {
+                let grille = ch1.querySelector('.grille-p');
+                let bloc = document.createElement('div');
+                bloc.id = 'ch1-profil-utilisateur';
+                bloc.style.marginBottom = '18px';
+                bloc.innerHTML = `
+                    <h2>👤 PROFIL UTILISATEUR</h2>
+                    <div class="reglage-item">
+                        <p style="font-size:12px; color:#555; margin-top:0;">Renseignez les informations de l'utilisateur (sauvegardées automatiquement et incluses dans l'export).</p>
+                        <div class="slider-row">
+                            <label for="user-prenom">Prénom :</label>
+                            <input type="text" id="user-prenom" placeholder="Ex: Léo" oninput="sauvegarderProfilUtilisateur()">
+                        </div>
+                        <div class="slider-row">
+                            <label for="user-nom">Nom :</label>
+                            <input type="text" id="user-nom" placeholder="Ex: Martin" oninput="sauvegarderProfilUtilisateur()">
+                        </div>
+                        <div class="slider-row">
+                            <label for="user-lieux">Lieux de vie :</label>
+                            <input type="text" id="user-lieux" placeholder="Ex: Domicile, IME, Foyer, Hôpital..." oninput="sauvegarderProfilUtilisateur()">
+                        </div>
+                        <div class="slider-row">
+                            <label for="user-handicap">Handicap / Besoins spécifiques :</label>
+                            <input type="text" id="user-handicap" placeholder="Ex: Aphasie, TSA, Paralysie cérébrale..." oninput="sauvegarderProfilUtilisateur()">
+                        </div>
+                    </div>
+                `;
+                if (grille) ch1.insertBefore(bloc, grille);
+                else ch1.appendChild(bloc);
+            }
         }
 
         function generateStructure() {
@@ -1536,7 +1678,8 @@
             if(grilleSommaire) {
                 grilleSommaire.innerHTML = "";
                 nms.forEach((n, i) => { 
-                    grilleSommaire.innerHTML += `<button class="btn-ch" style="background-color:${palette[i % palette.length]}" onclick="go('ch-${i+1}')"><span>${n}</span></button>`; 
+                    let catCls = catClasses[i % catClasses.length];
+                    grilleSommaire.innerHTML += `<button class="btn-ch ${catCls}" style="background-color:${palette[i % palette.length]}" onclick="go('ch-${i+1}')"><span>${n}</span></button>`; 
                 });
             }
             nms.forEach((n, i) => {
@@ -1553,6 +1696,7 @@
                     document.getElementById('main-content').insertAdjacentHTML('beforeend', chHTML);
                 }
             });
+            assurerBlocProfilDansChapitreUtilisateur();
         }
 
         function modifierDomaineDirect(inputEl) {
@@ -1698,7 +1842,7 @@
             let chapters = [];
             document.querySelectorAll('.pages .page').forEach(page => {
                 let id = page.id;
-                if(id !== 'p-phrases' && id !== 'p-contact' && id !== 'p-opts' && id !== 'p-calendrier') {
+                if(id !== 'p-favoris' && id !== 'p-phrases' && id !== 'p-contact' && id !== 'p-opts' && id !== 'p-calendrier') {
                     let span = page.querySelector('.podd-page-header span');
                     let nomDomaine = span ? span.innerText.replace("📌 DOMAINE : ", "") : id;
                     chapters.push({ id: id, name: nomDomaine });
@@ -1849,7 +1993,7 @@
         }
 
         function refreshEdit() { 
-            document.querySelectorAll('.page h2').forEach(h2 => h2.remove());
+            document.querySelectorAll('.page > h2').forEach(h2 => h2.remove());
 
             document.querySelectorAll('.page').forEach(page => {
                 let header = page.querySelector('.podd-page-header');
@@ -1911,7 +2055,12 @@
                     tools.className = 'ed-tools';
                     el.appendChild(tools);
                 }
+                let infoP = extraireInfosPicto(el);
+                let isFav = infoP ? estEnFavoris(infoP.nom, infoP.src) : false;
+                if (isFav) el.classList.add('is-favorite');
+                else el.classList.remove('is-favorite');
                 tools.innerHTML = `
+                    <div class="ed-btn" style="background:${isFav ? '#f39c12' : '#95a5a6'};" title="${isFav ? 'Retirer des favoris' : 'Ajouter aux favoris'}" onclick="event.stopPropagation(); basculerFavoriPicto(this.closest('.picto'))">⭐</div>
                     <div class="ed-btn ed-mask" title="Masquer / Afficher" onclick="event.stopPropagation(); toggleMaskPicto(this.closest('.picto'))">👁</div>
                     <div class="ed-btn ed-syntax" title="Marqueur de syntaxe" onclick="event.stopPropagation(); gererSyntaxePicto(this.closest('.picto'))">⏱</div>
                     <div class="ed-btn ed-crayon" title="Modifier le texte" onclick="event.stopPropagation(); editerTextePicto(this.closest('.picto'))">✎</div>
@@ -2089,8 +2238,110 @@
 
         function setMod(id, s){ 
             let el=document.getElementById('mod-'+id)||document.getElementById(id); 
-            if(el){ if(s) el.classList.remove('hide-mod'); else el.classList.add('hide-mod'); } 
+            if(el){ 
+                if(s) { el.classList.remove('hide-mod'); el.removeAttribute('data-disabled'); }
+                else { el.classList.add('hide-mod'); el.setAttribute('data-disabled', 'true'); }
+            }
+            let étatsBoutons = JSON.parse(localStorage.getItem('pictospeak_boutons_state') || '{}');
+            étatsBoutons[id] = !!s;
+            localStorage.setItem('pictospeak_boutons_state', JSON.stringify(étatsBoutons));
             autoSave(); 
+        }
+
+        function appliquerEtatBoutonsSauvegarde() {
+            const mods = ['RETOUR', 'CALENDRIER-BTN', 'GOOGLE', 'CONTACT-BTN', 'REGLAGES-BTN', 'ALERTE-FOOTER', 'FAVORIS', 'PHRASES', 'CLAVIER', 'AJOUTER', 'EDIT', 'EXPORT'];
+            let étatsBoutons = JSON.parse(localStorage.getItem('pictospeak_boutons_state') || '{}');
+            mods.forEach(id => {
+                let el = document.getElementById('mod-' + id) || document.getElementById(id);
+                let chk = document.getElementById('chk-' + id);
+                if (!el) return;
+                // Si une configuration explicite existe dans localStorage ou dans l'attribut HTML importé
+                let actif = true;
+                if (étatsBoutons.hasOwnProperty(id)) {
+                    actif = étatsBoutons[id];
+                } else if (el.classList.contains('hide-mod') || el.getAttribute('data-disabled') === 'true') {
+                    actif = false;
+                    étatsBoutons[id] = false;
+                }
+                if (actif) {
+                    el.classList.remove('hide-mod');
+                    el.removeAttribute('data-disabled');
+                } else {
+                    el.classList.add('hide-mod');
+                    el.setAttribute('data-disabled', 'true');
+                }
+                if (chk) chk.checked = actif;
+            });
+            localStorage.setItem('pictospeak_boutons_state', JSON.stringify(étatsBoutons));
+        }
+
+        function sauvegarderProfilUtilisateur() {
+            let profil = {
+                prenom: document.getElementById('user-prenom') ? document.getElementById('user-prenom').value : '',
+                nom: document.getElementById('user-nom') ? document.getElementById('user-nom').value : '',
+                lieux: document.getElementById('user-lieux') ? document.getElementById('user-lieux').value : '',
+                handicap: document.getElementById('user-handicap') ? document.getElementById('user-handicap').value : ''
+            };
+            localStorage.setItem('pictospeak_profil_utilisateur', JSON.stringify(profil));
+            // Synchroniser aussi les attributs value dans le DOM pour l'export HTML global
+            ['user-prenom', 'user-nom', 'user-lieux', 'user-handicap'].forEach(fid => {
+                let inp = document.getElementById(fid);
+                if (inp) inp.setAttribute('value', inp.value);
+            });
+        }
+
+        function chargerProfilUtilisateur() {
+            let saved = JSON.parse(localStorage.getItem('pictospeak_profil_utilisateur') || 'null');
+            if (saved) {
+                if (document.getElementById('user-prenom')) document.getElementById('user-prenom').value = saved.prenom || '';
+                if (document.getElementById('user-nom')) document.getElementById('user-nom').value = saved.nom || '';
+                if (document.getElementById('user-lieux')) document.getElementById('user-lieux').value = saved.lieux || '';
+                if (document.getElementById('user-handicap')) document.getElementById('user-handicap').value = saved.handicap || '';
+            } else {
+                // Si importé depuis un fichier HTML contenant déjà les attributs value
+                sauvegarderProfilUtilisateur();
+            }
+        }
+
+        function exporterConfigBoutons() {
+            appliquerEtatBoutonsSauvegarde();
+            let étatsBoutons = JSON.parse(localStorage.getItem('pictospeak_boutons_state') || '{}');
+            let maskedPictos = [];
+            document.querySelectorAll('.picto').forEach((p, idx) => {
+                if (p.classList.contains('masked')) maskedPictos.push(idx);
+            });
+            let payload = JSON.stringify({ boutons: étatsBoutons, maskedPictos: maskedPictos });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(payload).then(() => {
+                    alert("✅ Configuration des boutons copiée !\n\nOuvrez SpeakPicto CAA sur l'autre appareil > Réglages > Cliquez sur 'IMPORTER ÉTAT DES BOUTONS' et collez le code.");
+                }).catch(() => {
+                    prompt("Copiez ce code de configuration pour le coller sur votre autre appareil :", payload);
+                });
+            } else {
+                prompt("Copiez ce code de configuration pour le coller sur votre autre appareil :", payload);
+            }
+        }
+
+        function importerConfigBoutons() {
+            let code = prompt("Collez ici le code de configuration des boutons copié depuis votre autre appareil :");
+            if (!code) return;
+            try {
+                let data = JSON.parse(code.trim());
+                if (data.boutons) {
+                    localStorage.setItem('pictospeak_boutons_state', JSON.stringify(data.boutons));
+                    appliquerEtatBoutonsSauvegarde();
+                }
+                if (Array.isArray(data.maskedPictos)) {
+                    document.querySelectorAll('.picto').forEach((p, idx) => {
+                        if (data.maskedPictos.includes(idx)) p.classList.add('masked');
+                        else p.classList.remove('masked');
+                    });
+                }
+                autoSave();
+                alert("✅ L'état des boutons et pictogrammes désactivés a bien été appliqué sur cet appareil !");
+            } catch (e) {
+                alert("❌ Code invalide. Vérifiez que vous avez copié tout le texte.");
+            }
         }
 
         function alerte(){ 
@@ -2124,7 +2375,7 @@
             document.getElementById('clavier-zone').style.display = 'none'; 
             
             let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; 
-            let fileName = `PICTOSPEAK_SAUVEGARDE_${new Date().toISOString().slice(0, 10)}.html`;
+            let fileName = `SPEAKPICTO_CAA_SAUVEGARDE_${new Date().toISOString().slice(0, 10)}.html`;
 
             if ('showDirectoryPicker' in window) {
                 try {
@@ -2168,6 +2419,21 @@
                         let newContent = doc.getElementById('main-content');
                         if (newContent && newContent.innerHTML.trim() !== '') {
                             document.getElementById('main-content').innerHTML = newContent.innerHTML;
+                            // Récupérer aussi l'état désactivé des boutons du bandeau haut et bas depuis le fichier importé
+                            let importedStates = {};
+                            doc.querySelectorAll('[id^="mod-"]').forEach(btn => {
+                                let modId = btn.id.replace('mod-', '');
+                                importedStates[modId] = !(btn.classList.contains('hide-mod') || btn.getAttribute('data-disabled') === 'true');
+                            });
+                            localStorage.setItem('pictospeak_boutons_state', JSON.stringify(importedStates));
+                            // Récupérer aussi le profil utilisateur depuis le fichier importé
+                            let importedProfil = {
+                                prenom: doc.getElementById('user-prenom') ? (doc.getElementById('user-prenom').getAttribute('value') || '') : '',
+                                nom: doc.getElementById('user-nom') ? (doc.getElementById('user-nom').getAttribute('value') || '') : '',
+                                lieux: doc.getElementById('user-lieux') ? (doc.getElementById('user-lieux').getAttribute('value') || '') : '',
+                                handicap: doc.getElementById('user-handicap') ? (doc.getElementById('user-handicap').getAttribute('value') || '') : ''
+                            };
+                            localStorage.setItem('pictospeak_profil_utilisateur', JSON.stringify(importedProfil));
                             autoSave(); alert("✅ Sauvegarde importée avec succès !"); location.reload();
                         } else alert("❌ Fichier non valide.");
                     } catch (err) { alert("❌ Erreur de lecture."); }
