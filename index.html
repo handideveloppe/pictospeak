@@ -296,8 +296,11 @@
         #mod-FAVORIS { background: #f59e0b !important; color: #1e293b !important; border-color: #f59e0b !important; }
         #mod-PHRASES { background: #8b5cf6 !important; color: #fff !important; border-color: #8b5cf6 !important; }
 
-        /* Boutons avancés repliés par défaut derrière le menu AVANCÉ */
-        body:not(.show-advanced-ui) .btn-advanced-item {
+        /* Boutons avancés repliés par défaut indépendamment (haut vs bas) */
+        body:not(.show-advanced-top) .header .btn-advanced-item {
+            display: none !important;
+        }
+        body:not(.show-advanced-bottom) .footer .btn-advanced-item {
             display: none !important;
         }
         .btn-avance-toggle {
@@ -306,7 +309,8 @@
             border: 1.5px solid #94a3b8 !important;
             font-weight: 800;
         }
-        body.show-advanced-ui .btn-avance-toggle {
+        body.show-advanced-top #btn-avance-haut,
+        body.show-advanced-bottom #btn-avance-bas {
             background: #0f766e !important;
             border-color: #0f766e !important;
         }
@@ -590,7 +594,7 @@
         <button id="mod-CONTACT-BTN" class="btn-h btn-advanced-item" onclick="go('p-contact')">✉ CONTACT</button>
         <button id="mod-REGLAGES-BTN" class="btn-h" onclick="go('p-opts')">⚙ RÉGLAGES</button>
         <button id="mod-EXPORT" class="btn-h btn-advanced-item" onclick="ouvrirMenuExport()">💾 EXPORT</button>
-        <button id="btn-avance-haut" class="btn-h btn-avance-toggle" onclick="toggleAdvancedUI()">➕ AVANCÉ</button>
+        <button id="btn-avance-haut" class="btn-h btn-avance-toggle" onclick="toggleAdvancedTop()">➕ AVANCÉ</button>
     </div>
     
     <div id="main-content" class="pages">
@@ -815,8 +819,6 @@
 
             <h2>💾 SAUVEGARDE ET RESTAURATION GLOBALE</h2>
             <div class="reglage-item">
-                <button class="btn-f" style="background:var(--bleu); width:100%; padding:15px; font-size:12px; margin-bottom: 10px;" onclick="exporterConfigBoutons()">📤 EXPORTER ÉTAT DES BOUTONS (POUR AUTRE APPAREIL)</button>
-                <button class="btn-f" style="background:var(--vert); width:100%; padding:15px; font-size:12px; margin-bottom: 10px;" onclick="importerConfigBoutons()">📥 IMPORTER ÉTAT DES BOUTONS</button>
                 <button class="btn-f" style="background:var(--violet); width:100%; padding:15px; font-size:12px; margin-bottom: 10px;" onclick="document.getElementById('import-global-file').click();">📥 IMPORTER LA SAUVEGARDE GLOBALE (HTML)</button>
                 <button class="btn-f" style="background:var(--orange); width:100%; padding:15px; font-size:12px;" onclick="effacerCacheSansPerteDonnees()">🧹 EFFACER LE CACHE (SANS RIEN PERDRE)</button>
             </div>
@@ -851,7 +853,7 @@
         <button id="mod-CLAVIER" class="btn-f btn-advanced-item" onclick="toggleClavier()">⌨️ CLAVIER</button>
         <button id="mod-AJOUTER" class="btn-f btn-advanced-item" onclick="ouvrirMenuAjouter()">➕ AJOUTER</button>
         <button id="mod-EDIT" class="btn-f btn-advanced-item" onclick="modeEdit()">✏️ EDIT</button>
-        <button id="btn-avance-bas" class="btn-f btn-avance-toggle" onclick="toggleAdvancedUI()">⚙️ AVANCÉ</button>
+        <button id="btn-avance-bas" class="btn-f btn-avance-toggle" onclick="toggleAdvancedBottom()">⚙️ AVANCÉ</button>
     </div>
 
     <input type="file" id="img-camera" style="display:none" accept="image/*" capture="environment" onchange="imgCharge(this)">
@@ -952,8 +954,10 @@
             let chkSyntax = document.getElementById('chk-show-syntax');
             if(chkSyntax) chkSyntax.checked = showSyntax;
 
-            let showAdv = localStorage.getItem('pictospeak_show_advanced') === 'true';
-            appliquerEtatMenuAvance(showAdv);
+            let showAdvTop = localStorage.getItem('pictospeak_show_advanced_top') === 'true';
+            let showAdvBottom = localStorage.getItem('pictospeak_show_advanced_bottom') === 'true';
+            appliquerEtatMenuAvanceHaut(showAdvTop);
+            appliquerEtatMenuAvanceBas(showAdvBottom);
 
             attacherEvenementsZoom();
             refreshEdit();
@@ -962,17 +966,27 @@
             initDwellListeners();
         }
 
-        function toggleAdvancedUI() {
-            let nextState = !document.body.classList.contains('show-advanced-ui');
-            localStorage.setItem('pictospeak_show_advanced', nextState);
-            appliquerEtatMenuAvance(nextState);
+        function toggleAdvancedTop() {
+            let nextState = !document.body.classList.contains('show-advanced-top');
+            localStorage.setItem('pictospeak_show_advanced_top', nextState);
+            appliquerEtatMenuAvanceHaut(nextState);
         }
 
-        function appliquerEtatMenuAvance(isOpen) {
-            document.body.classList.toggle('show-advanced-ui', !!isOpen);
+        function toggleAdvancedBottom() {
+            let nextState = !document.body.classList.contains('show-advanced-bottom');
+            localStorage.setItem('pictospeak_show_advanced_bottom', nextState);
+            appliquerEtatMenuAvanceBas(nextState);
+        }
+
+        function appliquerEtatMenuAvanceHaut(isOpen) {
+            document.body.classList.toggle('show-advanced-top', !!isOpen);
             let bHaut = document.getElementById('btn-avance-haut');
-            let bBas = document.getElementById('btn-avance-bas');
             if (bHaut) bHaut.innerText = isOpen ? '➖ RÉDUIRE' : '➕ AVANCÉ';
+        }
+
+        function appliquerEtatMenuAvanceBas(isOpen) {
+            document.body.classList.toggle('show-advanced-bottom', !!isOpen);
+            let bBas = document.getElementById('btn-avance-bas');
             if (bBas) bBas.innerText = isOpen ? '➖ RÉDUIRE' : '⚙️ AVANCÉ';
         }
 
